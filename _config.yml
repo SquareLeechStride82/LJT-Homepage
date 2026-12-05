@@ -94,22 +94,24 @@ comments:
     appid                :
     num_posts            :
     colorscheme          : "light"
-  staticman:
-    allowedFields          : ['name', 'email', 'url', 'message']
-    branch                : "gh-pages"
-    commitMessage          : "New comment."
-    filename               : comment-{@timestamp}
-    format                 : "yml"
-    moderation             : true
-    path                   : "_data/comments/{options.slug}"
-    requiredFields         : ['name', 'email', 'message']
-    transforms:
-      email                : "md5"
-    generatedFields:
-      date:
-        type               : "date"
-        options:
-          format           : "iso8601"
+
+staticman:
+  allowedFields          : ['name', 'email', 'url', 'message']
+  branch                : "gh-pages"
+  commitMessage          : "New comment."
+  filename               : comment-{@timestamp}
+  format                 : "yml"
+  moderation             : true
+  path                   : "_data/comments/{options.slug}"
+  requiredFields         : ['name', 'email', 'message']
+  transforms:
+    email                : "md5"
+  generatedFields:
+    date:
+      type               : "date"
+      options:
+        format           : "iso8601"
+
 atom_feed:
   hide                   : false
   path                   :
