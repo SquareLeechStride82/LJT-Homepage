@@ -1,0 +1,27 @@
+name: Verify site
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.328.0
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+      - name: List generated HTML pages
+        run: |
+          find _site -name "*.html" | sort
+      - name: Content checks on home page
+        run: |
+          grep -oE "Academic Background|Research Experience|Research Interests|Skills|Publications|Contact Information|jliugi@connect.ust.hk|Vicent0205|junteng88716710|SynLogic|Perception Bottleneck|Universal Truthfulness|In-Context Sharpness|C-Eval|Composing Parameter-Efficient" _site/index.html | sort | uniq -c
+      - name: Content checks on publications page
+        run: |
+          grep -oE "SynLogic|Perception Bottleneck|Universal Truthfulness|In-Context Sharpness|C-Eval|Composing Parameter-Efficient" _site/publications/index.html | sort | uniq -c
