@@ -1,0 +1,28 @@
+name: Build test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.328.0
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --trace
+      - name: Show generated pages
+        run: find _site -name '*.html' | sort
+      - name: Show home page headings
+        run: grep -E '<h2 id=' _site/index.html || true
+      - name: Check publication titles present
+        run: |
+          grep -c 'SynLogic' _site/index.html
+          grep -c 'SynLogic' _site/publications/index.html
+          grep -c 'On the Perception Bottleneck' _site/index.html
+          grep -c 'On the Perception Bottleneck' _site/publications/index.html
