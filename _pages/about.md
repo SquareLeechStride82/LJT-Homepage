@@ -21,13 +21,16 @@ I am a first-year Ph.D. candidate at the HKUST NLP Group, Hong Kong University o
 - **Research Intern**, Tencent WXG, June 2024 – September 2024 (Advisor: Zifei Shan)
 - **Research Intern**, Shanghai AI Lab, June 2023 – December 2023 (Advisor: Prof. Yu Cheng)
 
-## Research Interests & Skills
+## Research Interests
 
-- Natural Language Processing
-- Machine Learning
 - LLM Reasoning and Reinforcement Learning
 - Hallucination in Vision-Language Models (VLM)
 - LLM Truthfulness and Interpretability
+
+## Skills
+
+- Natural Language Processing
+- Machine Learning
 
 ## Publications
 
